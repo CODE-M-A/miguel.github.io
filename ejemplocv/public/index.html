@@ -1,43 +1,210 @@
 <!DOCTYPE html>
-<html lang="en">
-  <head>
-    <meta charset="utf-8" />
-    <link rel="icon" href="%PUBLIC_URL%/favicon.ico" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="theme-color" content="#000000" />
-    <meta
-      name="description"
-      content="Web site created using create-react-app"
-    />
-    <link rel="apple-touch-icon" href="%PUBLIC_URL%/logo192.png" />
-    <!--
-      manifest.json provides metadata used when your web app is installed on a
-      user's mobile device or desktop. See https://developers.google.com/web/fundamentals/web-app-manifest/
-    -->
-    <link rel="manifest" href="%PUBLIC_URL%/manifest.json" />
-    <!--
-      Notice the use of %PUBLIC_URL% in the tags above.
-      It will be replaced with the URL of the `public` folder during the build.
-      Only files inside the `public` folder can be referenced from the HTML.
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CV - Miguel Angel Villca Nina</title>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: 'Roboto', Arial, sans-serif; background: #e8ecef; padding: 50px 20px; line-height: 1.6; }
+    .cv-container { max-width: 850px; margin: 0 auto; background: white; box-shadow: 0 4px 20px rgba(0,0,0,0.1); }
+    
+    /* Header */
+    .cv-header { background: #1a365d; color: white; padding: 50px 40px; text-align: center; }
+    .profile-image { width: 140px; height: 140px; border-radius: 50%; background: #ffffff; display: flex; align-items: center; justify-content: center; font-size: 60px; margin: 0 auto 20px; border: 4px solid #4299e1; }
+    .cv-header h1 { font-size: 2.2rem; font-weight: 700; margin-bottom: 8px; letter-spacing: 0.5px; }
+    .cv-header .title { font-size: 1.1rem; color: #90cdf4; font-weight: 300; margin-bottom: 20px; }
+    .contact-info { display: flex; justify-content: center; gap: 30px; flex-wrap: wrap; font-size: 0.95rem; }
+    .contact-info span { display: flex; align-items: center; gap: 8px; }
+    
+    /* Secciones */
+    .cv-section { padding: 40px; border-bottom: 1px solid #e2e8f0; }
+    .cv-section:last-child { border-bottom: none; }
+    .section-title { color: #1a365d; font-size: 1.4rem; font-weight: 700; margin-bottom: 25px; text-transform: uppercase; letter-spacing: 1px; border-left: 4px solid #4299e1; padding-left: 15px; }
+    
+    /* Educación */
+    .education-item { background: #f7fafc; padding: 25px; border-left: 4px solid #4299e1; }
+    .education-item h3 { color: #2d3748; font-size: 1.2rem; margin-bottom: 8px; font-weight: 600; }
+    .education-item .university { color: #4a5568; font-size: 1rem; margin-bottom: 8px; }
+    .education-item .year { color: #4299e1; font-weight: 600; font-size: 0.95rem; }
+    
+    /* Habilidades */
+    .skills-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 30px; }
+    .skill-category h4 { color: #2d3748; font-size: 1rem; margin-bottom: 15px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.5px; }
+    .skill-bars { display: flex; flex-direction: column; gap: 12px; }
+    .skill-item { display: flex; flex-direction: column; gap: 5px; }
+    .skill-item .skill-name { display: flex; justify-content: space-between; font-size: 0.9rem; color: #4a5568; font-weight: 500; }
+    .skill-bar { height: 8px; background: #e2e8f0; border-radius: 4px; overflow: hidden; }
+    .skill-progress { height: 100%; background: #4299e1; border-radius: 4px; }
+    
+    /* Idiomas */
+    .languages-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; }
+    .language-item { background: #1a365d; color: white; padding: 25px; text-align: center; }
+    .language-item h4 { font-size: 1.1rem; margin-bottom: 8px; font-weight: 500; }
+    .language-level { font-size: 1.4rem; font-weight: 700; color: #90cdf4; }
+    
+    /* Proyectos */
+    .projects-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; }
+    .project-card { background: #f7fafc; padding: 25px; border: 1px solid #e2e8f0; }
+    .project-card h4 { color: #2d3748; font-size: 1.1rem; margin-bottom: 10px; font-weight: 600; }
+    .project-card p { color: #718096; font-size: 0.9rem; line-height: 1.6; margin-bottom: 15px; }
+    .project-tags { display: flex; flex-wrap: wrap; gap: 8px; }
+    .project-tag { background: #4299e1; color: white; padding: 5px 12px; font-size: 0.75rem; font-weight: 500; border-radius: 3px; }
+    
+    /* Footer */
+    .cv-footer { background: #1a365d; color: white; text-align: center; padding: 25px; font-size: 0.9rem; }
+    .cv-footer p { opacity: 0.9; }
+    
+    /* Responsive */
+    @media (max-width: 768px) { 
+      body { padding: 20px 10px; } 
+      .cv-header { padding: 40px 20px; } 
+      .cv-header h1 { font-size: 1.6rem; } 
+      .cv-section { padding: 30px 20px; } 
+      .section-title { font-size: 1.2rem; } 
+      .skills-grid { grid-template-columns: 1fr; }
+      .languages-grid { grid-template-columns: 1fr; }
+      .projects-grid { grid-template-columns: 1fr; }
+      .contact-info { flex-direction: column; gap: 10px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="cv-container">
+    <header class="cv-header">
+      <div class="profile-image">👨‍💻</div>
+      <h1>Miguel Angel Villca Nina</h1>
+      <p class="title">Desarrollador de Software</p>
+      <div class="contact-info">
+        <span>📧 miguelangelvillcanina19@gmail.com</span>
+        <span>📍 Bolivia</span>
+      </div>
+    </header>
 
-      Unlike "/favicon.ico" or "favicon.ico", "%PUBLIC_URL%/favicon.ico" will
-      work correctly both with client-side routing and a non-root public URL.
-      Learn how to configure a non-root public URL by running `npm run build`.
-    -->
-    <title>React App</title>
-  </head>
-  <body>
-    <noscript>You need to enable JavaScript to run this app.</noscript>
-    <div id="root"></div>
-    <!--
-      This HTML file is a template.
-      If you open it directly in the browser, you will see an empty page.
+    <section class="cv-section">
+      <h2 class="section-title">Educación</h2>
+      <div class="education-item">
+        <h3>Ingeniería de Sistemas / Informática</h3>
+        <p class="university">Universidad Adventista de Bolivia</p>
+        <p class="year">Egresado</p>
+      </div>
+    </section>
 
-      You can add webfonts, meta tags, or analytics to this file.
-      The build step will place the bundled scripts into the <body> tag.
+    <section class="cv-section">
+      <h2 class="section-title">Habilidades Técnicas</h2>
+      <div class="skills-grid">
+        <div class="skill-category">
+          <h4>Backend</h4>
+          <div class="skill-bars">
+            <div class="skill-item">
+              <div class="skill-name"><span>PHP</span><span>85%</span></div>
+              <div class="skill-bar"><div class="skill-progress" style="width: 85%"></div></div>
+            </div>
+            <div class="skill-item">
+              <div class="skill-name"><span>Laravel</span><span>90%</span></div>
+              <div class="skill-bar"><div class="skill-progress" style="width: 90%"></div></div>
+            </div>
+            <div class="skill-item">
+              <div class="skill-name"><span>MySQL</span><span>75%</span></div>
+              <div class="skill-bar"><div class="skill-progress" style="width: 75%"></div></div>
+            </div>
+          </div>
+        </div>
+        <div class="skill-category">
+          <h4>Mobile</h4>
+          <div class="skill-bars">
+            <div class="skill-item">
+              <div class="skill-name"><span>Flutter</span><span>70%</span></div>
+              <div class="skill-bar"><div class="skill-progress" style="width: 70%"></div></div>
+            </div>
+            <div class="skill-item">
+              <div class="skill-name"><span>Dart</span><span>65%</span></div>
+              <div class="skill-bar"><div class="skill-progress" style="width: 65%"></div></div>
+            </div>
+          </div>
+        </div>
+        <div class="skill-category">
+          <h4>Frontend</h4>
+          <div class="skill-bars">
+            <div class="skill-item">
+              <div class="skill-name"><span>HTML/CSS</span><span>80%</span></div>
+              <div class="skill-bar"><div class="skill-progress" style="width: 80%"></div></div>
+            </div>
+            <div class="skill-item">
+              <div class="skill-name"><span>JavaScript</span><span>70%</span></div>
+              <div class="skill-bar"><div class="skill-progress" style="width: 70%"></div></div>
+            </div>
+            <div class="skill-item">
+              <div class="skill-name"><span>React</span><span>60%</span></div>
+              <div class="skill-bar"><div class="skill-progress" style="width: 60%"></div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
 
-      To begin the development, run `npm start` or `yarn start`.
-      To create a production bundle, use `npm run build` or `yarn build`.
-    -->
-  </body>
+    <section class="cv-section">
+      <h2 class="section-title">Idiomas</h2>
+      <div class="languages-grid">
+        <div class="language-item">
+          <h4>Español</h4>
+          <p class="language-level">Nativo</p>
+        </div>
+        <div class="language-item">
+          <h4>Inglés</h4>
+          <p class="language-level">Básico</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="cv-section">
+      <h2 class="section-title">Proyectos</h2>
+      <div class="projects-grid">
+        <div class="project-card">
+          <h4>Sistema de Gestión con Laravel</h4>
+          <p>Aplicación web para gestión de inventarios y ventas. Incluye autenticación, CRUD completo y reportes.</p>
+          <div class="project-tags">
+            <span class="project-tag">Laravel</span>
+            <span class="project-tag">PHP</span>
+            <span class="project-tag">MySQL</span>
+          </div>
+        </div>
+        <div class="project-card">
+          <h4>Aplicación Móvil en Flutter</h4>
+          <p>App móvil multiplataforma para gestión de tareas personales con navegación y almacenamiento local.</p>
+          <div class="project-tags">
+            <span class="project-tag">Flutter</span>
+            <span class="project-tag">Dart</span>
+            <span class="project-tag">SQLite</span>
+          </div>
+        </div>
+        <div class="project-card">
+          <h4>API RESTful</h4>
+          <p>API REST para sistema de usuarios con autenticación JWT, validación de datos y documentación.</p>
+          <div class="project-tags">
+            <span class="project-tag">PHP</span>
+            <span class="project-tag">Laravel</span>
+            <span class="project-tag">JWT</span>
+          </div>
+        </div>
+        <div class="project-card">
+          <h4>Sistema de Usuarios con React</h4>
+          <p>Frontend para gestión de usuarios con formularios, validaciones y consumo de API REST.</p>
+          <div class="project-tags">
+            <span class="project-tag">React</span>
+            <span class="project-tag">JavaScript</span>
+            <span class="project-tag">CSS</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer class="cv-footer">
+      <p><strong>Miguel Angel Villca Nina</strong></p>
+      <p>📧 miguelangelvillcanina19@gmail.com</p>
+      <p style="margin-top: 15px; font-size: 0.85rem;">© 2026 - Disponible para oportunidades laborales</p>
+    </footer>
+  </div>
+</body>
 </html>
